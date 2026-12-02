@@ -378,12 +378,24 @@
       sub: "Nobody enjoys this question, so here's why we ask: a range lets us design something you can actually afford, instead of quoting you out of the project. Ranges are fine, and “not sure” is a real answer.",
       fields: [
         { t: 'radio', k: 'budget_build', label: 'Rough budget to build it (one-time)', req: true, cols: 2,
-          opts: ['Under ₱20,000', '₱20,000 – 50,000', '₱50,000 – 100,000',
-                 '₱100,000 – 250,000', 'Over ₱250,000', 'Not sure — please advise'] },
+          hint: 'In Philippine pesos — we are based in Manila. Rough US dollar equivalents are shown for overseas clients, and we are happy to quote in your currency.',
+          opts: [
+            { v: 'Under ₱20,000',      d: '≈ under $350' },
+            { v: '₱20,000 – 50,000',   d: '≈ $350 – 900' },
+            { v: '₱50,000 – 100,000',  d: '≈ $900 – 1,700' },
+            { v: '₱100,000 – 250,000', d: '≈ $1,700 – 4,300' },
+            { v: 'Over ₱250,000',      d: '≈ $4,300 and up' },
+            { v: 'Not sure — please advise', d: "We'll suggest a range that fits the work." }
+          ] },
         { t: 'radio', k: 'budget_run', label: 'Yearly budget to keep it running', cols: 2,
-          hint: 'Hosting, domain, security and small updates.',
-          opts: ['Under ₱5,000', '₱5,000 – 12,000', '₱12,000 – 25,000',
-                 'Over ₱25,000', 'Not sure — please advise'] },
+          hint: 'Hosting, domain, security and small updates. Pesos again, with dollar equivalents.',
+          opts: [
+            { v: 'Under ₱5,000',      d: '≈ under $85 a year' },
+            { v: '₱5,000 – 12,000',   d: '≈ $85 – 200 a year' },
+            { v: '₱12,000 – 25,000',  d: '≈ $200 – 430 a year' },
+            { v: 'Over ₱25,000',      d: '≈ $430 a year and up' },
+            { v: 'Not sure — please advise', d: "We'll keep the running cost as low as we can." }
+          ] },
         { t: 'radio', k: 'timeline', label: 'When do you need it live?', req: true, cols: 2,
           opts: ['As soon as possible', 'Within 1 month', 'In 1 – 3 months', 'In 3 – 6 months',
                  'No fixed deadline', 'By a specific date'] },

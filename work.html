@@ -58,6 +58,9 @@
       .browser .sc-screen img { transition: none; transform: none !important; }
     }
     .case-note { margin-top: 14px; font-size: 13px; color: var(--color-text-label); }
+    /* ScholarTrack screens are single wide app views, not tall page captures: match the frame to them instead of stretching */
+    #scholartrack .browser .shot { aspect-ratio: 960 / 440; }
+    #scholartrack .browser .sc-screen img { height: 100%; min-height: 0; object-fit: cover; object-position: left top; }
     @media (max-width: 900px) {
       .case figure { position: static; order: -1; }
       .case-facts div { grid-template-columns: 1fr; gap: 4px; }
